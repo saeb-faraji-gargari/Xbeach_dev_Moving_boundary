@@ -525,6 +525,8 @@
       double precision                  :: water_depth_river             = -123   !****--->Saeb
       integer                           :: Dirichlet_water_level_activation  = -123                !****--->Saeb 
 
+      double precision                  ::steep_grad_fri_threshold = -123  !****--->Saeb
+
       
       ! [Section] MPI parameters
       integer                           :: mpiboundary              = -123                 !  [name] (advanced) Fix mpi boundaries along y-lines, x-lines, use manual defined domains or find shortest boundary automatically

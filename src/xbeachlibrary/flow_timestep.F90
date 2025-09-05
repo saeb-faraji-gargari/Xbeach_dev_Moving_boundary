@@ -90,11 +90,26 @@ contains
       real*8,dimension(:,:),allocatable  ::       vv_old_implicit   !***** ----> Saeb
 
       real*8                                  :: metro_dzb_continuty           !***** ----> Saeb
+
+      real*8,dimension(:,:),allocatable,save  :: dz_bed_dx, steep_gradient_friction  !***** ----> Saeb
+      ! real*8 :: steep_gradient_friction_threshold= 0.05
+      real*8 :: c_steep_gradient_friction= 0.5
+      real*8 :: velocity_squared = 1
+      
       real(8), dimension(:,:), pointer :: d_zb_dt(:,:)  !***** ----> Saeb
       allocate(d_zb_dt(s%nx+1, s%ny+1))                 !***** ----> Saeb
       d_zb_dt = 0.0d0                                   !***** ----> Saeb
 
+      ! --- Allocate only once ---
+      if (.not. allocated(dz_bed_dx)) allocate(dz_bed_dx(s%nx+1, s%ny+1)) !***** ----> Saeb
+      if (.not. allocated(steep_gradient_friction)) allocate(steep_gradient_friction(s%nx+1, s%ny+1)) !***** ----> Saeb
       
+      ! --- Reset values for each timestep ---
+      dz_bed_dx = 0.0d0 !***** ----> Saeb
+      steep_gradient_friction = 0.0d0 !***** ----> Saeb
+
+      print *, 'steep_grad_fri_threshold = ', par%steep_grad_fri_threshold
+
 
       !zs_old_implicit = s%zs
 
@@ -611,8 +626,34 @@ contains
          !
          ! Bed friction term x
          !
+
+         ! -----------------------  Saeb ----- discontinuity or steep gradient in bed ------
+
+         do j=1,s%ny+1
+            do i=2,s%nx+1
+               dz_bed_dx(i,j) = (s%zb(i,j)-s%zb(i-1,j))   ! (s%zb(i,j)-s%zb(i-1,j))/s%dsz(i,j)
+               velocity_squared = s%uu(i,j)**2 + s%vv(i,j)**2
+
+               ! Apply epsilon only if vertical step exceeds threshold
+               if (abs(dz_bed_dx(i,j)) >= par%steep_grad_fri_threshold .and. velocity_squared > 1.0d-10) then
+                   if (dz_bed_dx(i,j) > 0.0d0) then
+                       ! Step up: epsilon added to upstream cell i-1
+                     steep_gradient_friction(i-1,j) =  c_steep_gradient_friction * (par%g * dz_bed_dx(i,j)) / velocity_squared
+                   else
+                       ! Step down: epsilon added to upstream cell i
+                     steep_gradient_friction(i,j) = c_steep_gradient_friction* (par%g * abs(dz_bed_dx(i,j))) / velocity_squared
+                     
+                   endif
+               endif
+           enddo
+       enddo
+         
+
+         ! -----------------------  Saeb ----- discontinuity or steep gradinet in bed ------
+
          where (s%wetu==1)
-            s%taubx=s%cfu*par%rho*s%ueu*sqrt((1.16d0*s%urms)**2+s%vmageu**2) !Ruessink et al, 2001
+            ! s%taubx=s%cfu*par%rho*s%ueu*sqrt((1.16d0*s%urms)**2+s%vmageu**2) !Ruessink et al, 2001   ----saeb
+            s%taubx=(s%cfu+steep_gradient_friction)*par%rho*s%ueu*sqrt((1.16d0*s%urms)**2+s%vmageu**2) !Ruessink et al, 2001 ----saeb
             s%taubx = s%taubx + s%taubx_add  ! Account for infiltration etc. effects
          elsewhere
             s%taubx = 0.d0

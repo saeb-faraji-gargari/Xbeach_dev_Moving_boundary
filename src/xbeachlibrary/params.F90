@@ -1465,6 +1465,8 @@ contains
          par%num_boundary_layer_water_level = readkey_int  ('params.txt', 'num_boundary_layer_water_level', 1, 1, 100  ) !  Number of layers to specie water level boundary condition    ! ***** ----> Saeb
          par%relaxation_parameter = readkey_dbl ('params.txt','relaxation_parameter', 1.d0,  0.d0,   1.d0)     !--->**** Saeb     
         
+         par%steep_grad_fri_threshold  = readkey_dbl ('params.txt','steep_grad_fri_threshold', 0.d0,   0.d0,   3600.d0)     !--->**** Saeb
+
          par%reduced_velocity_activation = readkey_int ('params.txt','reduced_velocity_activation',0,     0,         1,silent=.true.,strict=.true.)   ! ***** ----> Saeb
          par%zs_updating_with_zb_activation = readkey_int ('params.txt','zs_updating_with_zb_activation',0,     0,         1,silent=.true.,strict=.true.)   ! ***** ----> Saeb
          par%vy_zero_boundary_sea_river_activation = readkey_int ('params.txt','vy_zero_boundary_sea_river_activation',0,     0,         1,silent=.true.,strict=.true.)   ! ***** ----> Saeb

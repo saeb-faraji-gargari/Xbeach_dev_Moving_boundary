@@ -18,13 +18,14 @@ flow = 1
 viscosity = 0
 
 gridform = delft3d
-xyfile=testGridFile.grd
-%depfile =testDepFile.dep
+%xyfile = Exp063_00000_avg_GridFile.grd
+%depfile = Exp063_00000_avg_DepFile.dep
 
-%depfile =Menno_dike_8cm_testDepFile_new.dep
+%xyfile = refinded_data_Eise/Exp064_00000_Res50_avg_GridFile.grd
+%depfile = refinded_data_Eise/Exp064_00000_Res50_avg_DepFile.dep
 
-depfile = 20231215_Menno_testDepFile_new_thicker_dikes.dep
-
+xyfile = refinded_data_Eise/Exp064_00000_Res100_avg_GridFile.grd
+depfile = refinded_data_Eise/Exp064_00000_Res100_avg_DepFile.dep
 
 posdwn=0
 thetamin=180
@@ -40,14 +41,14 @@ maxiter=10
 
 
 front = wall
-%left=wall
-%right=wall
-left=neumann
-right=neumann
+left=wall
+right=wall
+%left=neumann
+%right=neumann
 back = wall
 epsi = 0
-bedfriction = manning
-bedfriccoef = 0.02
+bedfriction = chezy
+bedfriccoef = 15
 
 
 form=soulsby_vanrijn
@@ -60,17 +61,31 @@ fixedavaltime=1
 avaltime=1
 
 
+
+%-------------- Discharge -----------------------------------------------------------------
+%ndischarge=1
+%ntdischarge=81
+disch_loc_file=inflow_sea.txt        
 %disch_loc_file=inflow.txt
-%disch_timeseries_file=hydrograph.csv
+disch_timeseries_file=hydrograph_sea_num_t_80.csv
+%disch_timeseries_file=hydrograph_sea_num_t_80_test.csv
+%disch_timeseries_file=hydrograph_sea_test1.csv    %discharge_sea_test1.txt %hydrograph_sea_test1.csv  %hydrograph_sea.csv    %hydrograph.csv
+%disch_timeseries_file=hydrograph_sea_CONST.csv
+%disch_timeseries_file=hydrograph_sea_num_t_80_test2.csv
+%disch_timeseries_file=hydrograph_sea_CONST_test2.csv
+
+%-------------- End: Discharge -----------------------------------------------------------------
 
 
 
 %tideloc=0
 %zs0 = 0.05
-%zs0 = 0.06
-zs0 = 0.03
+zs0 = 0.06
+%zs0 = 0.055
 
 
+
+%sea_side tild fun = metro_amp1*cos((2*pi*t)/metro_period+metro_phase1) + metro_amp2*cos((2*pi*metro_period2 *t)/metro_period+metro_phase2)              
 
 metro_period      = 40
 metro_amp1        = -0.075
@@ -89,19 +104,47 @@ countinuty_with_Dzb_activation = 0
 momentum_dz_dx_activation = 0
 reduced_velocity_activation = 0
 
+%zs_updating_with_zb_activation = 0
+%countinuty_with_Dzb_activation = 1
+
+
+
+%----------------  water level --------------------------------------
 
 Dirichlet_water_level_activation = 1
 
-water_level_loc_file=water_level_loc_2.txt
-water_level_timeseries_file = tide_20231127_zb_start_zero.txt
+%n_water_level=2
+%nt_water_level=400
 
-num_boundary_layer_water_level = 1
+%water_level_loc_file=water_level_loc_2.txt
+%water_level_loc_file=water_level_loc_saeb.txt
+%water_level_loc_file=water_level_loc_null_0.txt
+%water_level_loc_file=water_level_loc_saeb_2.txt
+water_level_loc_file=water_level_loc_saeb_3.txt
+     
+%water_level_timeseries_file = tide_1m19_70m_newDEM.txt
+%water_level_timeseries_file = tide_reduced_0.9_saeb.txt
+%water_level_timeseries_file = tide_reduced_0.95_saeb.txt
 
-%water_level_loc_file=water_level_loc_2_test1.txt
+%water_level_timeseries_file = tide_00000_1_0m19_5_revised_20250205.txt
+
+%water_level_timeseries_file = 20250215_tide_file_Eise_offset/tide_00000_1_0m19_5m_offset2mm.txt
+%water_level_timeseries_file = 20250215_tide_file_Eise_offset/tide_tide_00000_1_0m19_5m_offset2mm_880_s.txt
+
+%water_level_timeseries_file = 20250215_tide_file_Eise_offset/tide_00000_1_0m19_5m_offset4mm.txt
+%water_level_timeseries_file = 20250215_tide_file_Eise_offset/tide_00000_1_0m19_5m_offset6mm.txt
+%water_level_timeseries_file = 20250215_tide_file_Eise_offset/tide_00000_1_0m19_5m_offset8mm.txt
+water_level_timeseries_file = 20250215_tide_file_Eise_offset/tide_00000_1_0m19_5m_offset10mm.txt
+
+%num_boundary_layer_water_level =100    % defualt is 1
+
+%---------------- End: water level --------------------------------------
 
 
 CFL = 0.9
-tstop = 400
+tstop =400
+%tstop = 600
+%tstop = 560
 tintg = 1
 tintp = 1
 
