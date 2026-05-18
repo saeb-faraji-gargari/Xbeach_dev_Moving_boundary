@@ -1480,6 +1480,7 @@ contains
          par%water_depth_sea = readkey_dbl ('params.txt','water_depth_sea',10.0d0,     0.0d0,         10.0d0,silent=.true.,strict=.true.)   ! ***** ----> Saeb
          par%water_depth_river = readkey_dbl ('params.txt','water_depth_river',10.0d0,     0.0d0,         10.0d0,silent=.true.,strict=.true.)   ! ***** ----> Saeb
          par%Dirichlet_water_level_activation = readkey_int ('params.txt','Dirichlet_water_level_activation',0,     0,         1,silent=.true.,strict=.true.)   ! ***** ----> Saeb
+         par%t_shift_metro      = readkey_dbl ('params.txt','t_shift_metro', 1.2d0,   0.d0,   3600.d0)     !--->**** Saeb
 
 
       endif

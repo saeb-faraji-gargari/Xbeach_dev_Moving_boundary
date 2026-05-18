@@ -11,7 +11,7 @@
 
 
  integer, parameter :: ncharacterkeys=60
- integer, parameter :: nrealkeys=182
+ integer, parameter :: nrealkeys=183
  integer, parameter :: nintegerkeys=162
 
  character(slen), dimension(ncharacterkeys) :: characterkeys
@@ -320,12 +320,13 @@
  realkeys(174) = "threshold_implicit_continuity"
  realkeys(175) = "water_depth_sea"
  realkeys(176) = "water_depth_river"
- realkeys(177) = "px"
- realkeys(178) = "rhog8"
- realkeys(179) = "irhog8"
- realkeys(180) = "dt"
- realkeys(181) = "t"
- realkeys(182) = "tnext"
+ realkeys(177) = "t_shift_metro"
+ realkeys(178) = "px"
+ realkeys(179) = "rhog8"
+ realkeys(180) = "irhog8"
+ realkeys(181) = "dt"
+ realkeys(182) = "t"
+ realkeys(183) = "tnext"
  realvalues(1) = par%posdwn
  realvalues(2) = par%alfa
  realvalues(3) = par%dx
@@ -502,12 +503,13 @@
  realvalues(174) = par%threshold_implicit_continuity
  realvalues(175) = par%water_depth_sea
  realvalues(176) = par%water_depth_river
- realvalues(177) = par%px
- realvalues(178) = par%rhog8
- realvalues(179) = par%irhog8
- realvalues(180) = par%dt
- realvalues(181) = par%t
- realvalues(182) = par%tnext
+ realvalues(177) = par%t_shift_metro
+ realvalues(178) = par%px
+ realvalues(179) = par%rhog8
+ realvalues(180) = par%irhog8
+ realvalues(181) = par%dt
+ realvalues(182) = par%t
+ realvalues(183) = par%tnext
 
  integerkeys(1) = "useXBeachGSettings"
  integerkeys(2) = "wavemodel"

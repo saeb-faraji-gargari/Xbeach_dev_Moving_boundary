@@ -79,7 +79,7 @@ contains
       integer                                  :: iostatus
       integer                                  :: file_pos
 
-      real*8                                   :: t_shift_metro=1.2     !***** ----> Saeb
+      ! real*8                                   :: t_shift_metro=1.2     !***** ----> Saeb
 
       !real*8,dimension(:,:),allocatable,save  ::       uu_previous_time_step   !***** ----> Saeb
       !real*8,dimension(:,:),allocatable,save  ::       vv_previous_time_step   !***** ----> Saeb
@@ -172,8 +172,8 @@ contains
 
 
 !********************************************************************************************************----> Saeb
-      par%metro_dzb=(-par%metro_omega*par%metro_amp1*sin(par%metro_omega*(par%t-t_shift_metro)-par%metro_phase1) &
-         -par%metro_omega2*par%metro_amp2*sin(par%metro_omega2*(par%t-t_shift_metro)-par%metro_phase2)) *par%dt
+      par%metro_dzb=(-par%metro_omega*par%metro_amp1*sin(par%metro_omega*(par%t-par%t_shift_metro)-par%metro_phase1) &
+         -par%metro_omega2*par%metro_amp2*sin(par%metro_omega2*(par%t-par%t_shift_metro)-par%metro_phase2)) *par%dt
 !********************************************************************************************************---->
 
 
@@ -813,8 +813,8 @@ contains
 
          if (par%countinuty_with_Dzb_activation == 1) then
 
-            metro_dzb_continuty=(-par%metro_omega*par%metro_amp1*sin(par%metro_omega*(par%t-t_shift_metro)-par%metro_phase1) &   !*****----> Saeb
-               -par%metro_omega2*par%metro_amp2*sin(par%metro_omega2*(par%t-t_shift_metro)-par%metro_phase2))
+            metro_dzb_continuty=(-par%metro_omega*par%metro_amp1*sin(par%metro_omega*(par%t-par%t_shift_metro)-par%metro_phase1) &   !*****----> Saeb
+               -par%metro_omega2*par%metro_amp2*sin(par%metro_omega2*(par%t-par%t_shift_metro)-par%metro_phase2))
 
             if (s%ny>0) then
                do j=jmin_zs,jmax_zs

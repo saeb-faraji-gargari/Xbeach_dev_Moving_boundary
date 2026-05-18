@@ -411,6 +411,7 @@
    double precision :: water_depth_sea = -123
    double precision :: water_depth_river = -123
    integer :: Dirichlet_water_level_activation = -123
+   double precision :: t_shift_metro = -123
    integer :: mpiboundary = -123
    character(slen) :: mpiboundary_str =  ''
    integer :: mmpi = -123
